@@ -1,0 +1,118 @@
+:root {
+  /* Surfaces */
+  --bg: #08070d;
+  --bg-deep: #050409;
+  --bg-elev: #11101a;
+  --bg-card: rgba(20, 18, 32, 0.55);
+  --bg-card-solid: #14121f;
+
+  /* Borders */
+  --border: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --border-glow: rgba(255, 214, 10, 0.35);
+
+  /* Text */
+  --text: #f5f3ff;
+  --text-dim: #b4b0c8;
+  --text-faint: #6e6a82;
+
+  /* Brand */
+  --canary: #FFD60A;
+  --canary-bright: #FFE45C;
+  --canary-deep: #C99A00;
+  --canary-glow: rgba(255, 214, 10, 0.35);
+
+  /* Secondary accents */
+  --accent-coral: #FF6B35;
+  --accent-coral-soft: rgba(255, 107, 53, 0.5);
+  --accent-violet: #7C5CFF;
+  --accent-teal: #2DD4BF;
+
+  /* Status tones (more vibrant) */
+  --good: #34D399;
+  --warn: #FBBF24;
+  --bad: #FB7185;
+  --critical: #F43F5E;
+
+  /* Effects */
+  --shadow-glow-canary: 0 16px 48px -12px rgba(255, 214, 10, 0.5);
+  --shadow-card: 0 24px 60px -20px rgba(0, 0, 0, 0.5);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 400;
+  color-scheme: dark;
+  color: var(--text);
+  background: var(--bg-deep);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  min-height: 100vh;
+  background: var(--bg-deep);
+  color: var(--text);
+}
+
+body {
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+a {
+  color: var(--canary);
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--canary);
+  color: var(--bg);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-faint);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 0.8s var(--ease-out) forwards;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up {
+  animation: fadeInUp 0.7s var(--ease-out) both;
+}
